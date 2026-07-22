@@ -1,7 +1,12 @@
 # power_bundle - Check Changes
-# Runs as each player holding an undyed bundle in inventory.
-# Compares current bundle contents to last-known snapshot.
+# Runs as each player every 100 ticks.
+# Reads the first undyed bundle in inventory, compares contents to last-known snapshot.
 # Only clears and reapplies if something changed.
+# Dyed bundles are skipped (treated as storage only).
+
+# If the only bundle is dyed, reset and bail
+execute if data entity @s Inventory[{id:"minecraft:bundle"}].components."minecraft:dyed_color" run function power_bundle:reset_snapshots
+execute if data entity @s Inventory[{id:"minecraft:bundle"}].components."minecraft:dyed_color" run return fail
 
 scoreboard players set @s pb.dirty 0
 

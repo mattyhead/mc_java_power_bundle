@@ -1,13 +1,7 @@
 # power_bundle - Apply
-# Hold an undyed bundle in your mainhand, then run this function.
-# Items in the bundle are read and their corresponding effects applied.
+# Place an undyed bundle anywhere in your inventory, then run this function.
+# The first undyed bundle found is read; dye extras to mark them as storage only.
 # One-and-done effects apply at a fixed level. Scalable effects use item count as amplifier.
-
-# --- Validation ---
-execute unless items entity @s weapon.mainhand minecraft:bundle run tellraw @s {"text":"Hold an undyed bundle in your mainhand first.","color":"red"}
-execute unless items entity @s weapon.mainhand minecraft:bundle run return fail
-execute if data entity @s Inventory[{id:"minecraft:bundle"}].components."minecraft:dyed_color" run tellraw @s {"text":"Dyed bundles are cold (storage only). Use an undyed bundle.","color":"red"}
-execute if data entity @s Inventory[{id:"minecraft:bundle"}].components."minecraft:dyed_color" run return fail
 
 # --- One-and-done effects (presence = apply at fixed level) ---
 execute if data entity @s Inventory[{id:"minecraft:bundle"}].components."minecraft:bundle_contents"[{id:"minecraft:torch"}] run effect give @s minecraft:night_vision 999999 0 true
