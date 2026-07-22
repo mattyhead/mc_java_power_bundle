@@ -1,19 +1,20 @@
 # Power Bundle Datapack
 
-Compose persistent potion effects using an undyed bundle in Minecraft Java Edition 1.21.1.
+Compose persistent potion effects using an undyed bundle in Minecraft Java Edition.
 
-`Power Bundle` lets you place mapped items into a "hot" bundle, then apply effects in one command.
+`Power Bundle` lets you place mapped items into a bundle, then apply effects in one command.
 Scalable effects use item count as level, while one-and-done effects apply at fixed strength.
 
 ## Compatibility
 
-- Minecraft Java Edition: `1.21.1`
-- Datapack `pack_format`: `48`
+- Minecraft Java Edition: `26.2`
+- Datapack format: `107`
 
 ## Concept
 
-- Hot bundle: any undyed `minecraft:bundle` held in mainhand
+- Hot bundle: any undyed `minecraft:bundle` in your inventory
 - Cold bundle: any dyed bundle (ignored by the datapack)
+- Only the first undyed bundle in inventory order is read; dye extras you don't want composed
 - Run `/function power_bundle:apply` to apply mapped effects
 - Run `/function power_bundle:clear` to clear all managed effects
 
@@ -87,10 +88,11 @@ Item count maps to level (`1 item = level I`, `2 items = level II`, etc.).
 ## Technical Summary
 
 - Load function registers scoreboard setup (`power_bundle` objective).
-- Apply function validates mainhand undyed bundle and evaluates bundle contents.
+- Apply function reads the first undyed bundle in inventory and applies all matching effects.
 - Scalable effects route through `apply_scalable.mcfunction` macro with storage payload.
 - Instant Health is intentionally one-time at apply-time, not persistent.
-- Tick and snapshot functions track changes and maintain silent updates.
+- Tick function (every 100 ticks) detects bundle content changes via snapshots and silently reapplies.
+- Dyed bundles are treated as storage-only and ignored by all reads.
 
 ## Files
 
