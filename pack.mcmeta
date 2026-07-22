@@ -1,6 +1,7 @@
 {
   "pack": {
-    "pack_format": 48,
-    "description": "Effect Compose - Bundle-based potion effect composition system"
+    "description": "Effect Compose - Bundle-based potion effect composition system",
+    "min_format": 107,
+    "max_format": 107
   }
 }
