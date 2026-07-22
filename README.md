@@ -82,7 +82,6 @@ Item count maps to level (`1 item = level I`, `2 items = level II`, etc.).
 | Regeneration   | Raw Gold        |
 | Absorption     | Gold Ingot      |
 | Health Boost   | Diamond         |
-| Instant Health | Netherite Ingot |
 | Jump Boost     | String          |
 
 ## Technical Summary

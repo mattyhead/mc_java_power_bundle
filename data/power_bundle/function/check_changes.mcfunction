@@ -124,12 +124,6 @@ execute if data entity @s Inventory[{id:"minecraft:bundle"}].components."minecra
 execute unless score @s pb.cur = @s pb.l.diamond run scoreboard players set @s pb.dirty 1
 scoreboard players operation @s pb.l.diamond = @s pb.cur
 
-# netherite_ingot
-scoreboard players set @s pb.cur 0
-execute if data entity @s Inventory[{id:"minecraft:bundle"}].components."minecraft:bundle_contents"[{id:"minecraft:netherite_ingot"}] run execute store result score @s pb.cur run data get entity @s Inventory[{id:"minecraft:bundle"}].components."minecraft:bundle_contents"[{id:"minecraft:netherite_ingot"}].count
-execute unless score @s pb.cur = @s pb.l.netherite run scoreboard players set @s pb.dirty 1
-scoreboard players operation @s pb.l.netherite = @s pb.cur
-
 # string
 scoreboard players set @s pb.cur 0
 execute if data entity @s Inventory[{id:"minecraft:bundle"}].components."minecraft:bundle_contents"[{id:"minecraft:string"}] run execute store result score @s pb.cur run data get entity @s Inventory[{id:"minecraft:bundle"}].components."minecraft:bundle_contents"[{id:"minecraft:string"}].count

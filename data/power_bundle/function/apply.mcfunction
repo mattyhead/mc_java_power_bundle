@@ -25,7 +25,6 @@ execute if data entity @s Inventory[{id:"minecraft:bundle"}].components."minecra
 execute if data entity @s Inventory[{id:"minecraft:bundle"}].components."minecraft:bundle_contents"[{id:"minecraft:raw_gold"}] run function power_bundle:scalable/regeneration
 execute if data entity @s Inventory[{id:"minecraft:bundle"}].components."minecraft:bundle_contents"[{id:"minecraft:gold_ingot"}] run function power_bundle:scalable/absorption
 execute if data entity @s Inventory[{id:"minecraft:bundle"}].components."minecraft:bundle_contents"[{id:"minecraft:diamond"}] run function power_bundle:scalable/health_boost
-execute if data entity @s Inventory[{id:"minecraft:bundle"}].components."minecraft:bundle_contents"[{id:"minecraft:netherite_ingot"}] run function power_bundle:scalable/instant_health
 execute if data entity @s Inventory[{id:"minecraft:bundle"}].components."minecraft:bundle_contents"[{id:"minecraft:string"}] run function power_bundle:scalable/jump_boost
 
 tellraw @s {"text":"Effects applied from bundle.","color":"green"}

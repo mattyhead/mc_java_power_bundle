@@ -21,5 +21,4 @@ scoreboard players set @s pb.l.iron -1
 scoreboard players set @s pb.l.rawgold -1
 scoreboard players set @s pb.l.gold -1
 scoreboard players set @s pb.l.diamond -1
-scoreboard players set @s pb.l.netherite -1
 scoreboard players set @s pb.l.string -1

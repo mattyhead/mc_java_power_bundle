@@ -25,5 +25,4 @@ scoreboard objectives add pb.l.iron dummy
 scoreboard objectives add pb.l.rawgold dummy
 scoreboard objectives add pb.l.gold dummy
 scoreboard objectives add pb.l.diamond dummy
-scoreboard objectives add pb.l.netherite dummy
 scoreboard objectives add pb.l.string dummy
